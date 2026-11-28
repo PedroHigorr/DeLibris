@@ -79,7 +79,7 @@ fun ShelfStatusFilter(
 
 @Preview
 @Composable
-fun ReadingFilterPreview(){
+private fun ReadingFilterPreview(){
     var selectedFilter by rememberSaveable {
         mutableStateOf(ShelfFilter.ALL)
     }

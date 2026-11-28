@@ -197,7 +197,7 @@ fun NavigationBar(
 
 @Preview
 @Composable
-fun NavBarPreview() {
+private fun NavBarPreview() {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         NavigationBar(
             modifier = Modifier.padding(innerPadding),

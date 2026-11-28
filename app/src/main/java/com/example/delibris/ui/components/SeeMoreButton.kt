@@ -61,7 +61,7 @@ fun SeeMoreButton(
 
 @Preview
 @Composable
-fun SeeMoreButtonPreview() {
+private fun SeeMoreButtonPreview() {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 
         Box(modifier = Modifier.padding(innerPadding)) {

@@ -41,7 +41,7 @@ fun StatusButton(
 
 @Preview
 @Composable
-fun StatusButtonPreview(){
+private fun StatusButtonPreview(){
     Box(
         modifier = Modifier.fillMaxSize()
     ){

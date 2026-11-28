@@ -43,7 +43,7 @@ fun IconText(
 
 //@Preview()
 //@Composable
-//fun IconTextPreview(){
+//private fun IconTextPreview(){
 //    Scaffold(modifier =  Modifier.fillMaxSize()) { innerPadding ->
 //
 //        IconText(

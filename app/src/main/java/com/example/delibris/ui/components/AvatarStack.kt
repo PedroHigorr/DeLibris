@@ -60,7 +60,7 @@ fun AvatarStack(
 
 @Preview(showBackground = true)
 @Composable
-fun AvatarStackPreview(){
+private fun AvatarStackPreview(){
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding).fillMaxSize()){
             val users = MockBookUserConCon.usersBookConnections.filter { it.bookId == 1 }

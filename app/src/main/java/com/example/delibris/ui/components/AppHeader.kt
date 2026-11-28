@@ -40,7 +40,7 @@ fun AppHeader(
 
 //@Preview(showBackground = true)
 //@Composable
-//fun TittlePreview(){
+//private fun TittlePreview(){
 //    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 //        Tittle(modifier = Modifier.padding(innerPadding))
 //        {

@@ -30,6 +30,7 @@ import com.example.delibris.domain.model.BookUIModel
 import com.example.delibris.domain.model.BookUserConnectionModel
 import com.example.delibris.sample.MockBookUserConCon
 import com.example.delibris.sample.MockBooks
+import com.example.delibris.sample.MockBookEdition
 import com.example.delibris.sample.MockUserUiModel
 import com.example.delibris.ui.components.BookDescription
 import com.example.delibris.ui.components.BookEdition
@@ -54,6 +55,7 @@ fun Book(
     val book = MockBooks.books.first {
         it.id == bookId
     }
+    val edition = MockBookEdition.firstForBook(bookId)
 
     Scaffold(
         containerColor = Ivory,
@@ -70,14 +72,15 @@ fun Book(
             ) {
                 item {
                     BookDescription(
-                        book,
-                        bookUserCon.status
+                        book = book,
+                        edition = edition,
+                        status = bookUserCon.status
                     )
                 }
 
                 item {
                     BookEdition(
-                        bookId = bookId
+                        edition = edition
                     )
                 }
 
@@ -95,7 +98,7 @@ fun Book(
 
 @Preview
 @Composable
-fun BookPreview(){
+private fun BookPreview(){
     Scaffold(Modifier.fillMaxSize()) { innerPadding ->
         Book(modifier = Modifier.padding(innerPadding), 2)
     }

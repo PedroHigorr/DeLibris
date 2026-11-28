@@ -44,7 +44,7 @@ fun Status(
 
 //@Preview
 //@Composable
-//fun StatusPreview(){
+//private fun StatusPreview(){
 //    Scaffold(modifier = Modifier.fillMaxWidth()) { innerPadding ->
 //        Status(ReadingStatus.WISH_LIST, modifier = Modifier.padding(innerPadding))
 //    }

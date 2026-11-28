@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Scaffold
@@ -26,13 +25,14 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.delibris.core.common.ReadingStatus
 import com.example.delibris.domain.model.BookUIModel
-import com.example.delibris.domain.model.BookUserConnectionModel
-import com.example.delibris.sample.MockBookUserConCon
+import com.example.delibris.domain.model.BookEdition as BookEditionModel
 import com.example.delibris.sample.MockBooks
+import com.example.delibris.sample.MockBookEdition
 
 @Composable
 fun BookDescription(
     book: BookUIModel,
+    edition: BookEditionModel?,
     status: ReadingStatus
 ) {
 
@@ -47,7 +47,7 @@ fun BookDescription(
                 .height(170.dp)
         ) {
             AsyncImage(
-                model = book.coverUrl,
+                model = edition?.coverUrl,
                 contentDescription = "Book Cover",
                 contentScale = ContentScale.Crop
             )
@@ -89,10 +89,14 @@ fun BookDescription(
 
 @Preview
 @Composable
-fun  BookDesPreview(){
+private fun  BookDesPreview(){
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding)){
-            BookDescription(MockBooks.book15, ReadingStatus.READ)
+            BookDescription(
+                book = MockBooks.book15,
+                edition = MockBookEdition.firstForBook(15),
+                status = ReadingStatus.READ
+            )
         }
     }
 }

@@ -62,7 +62,7 @@ fun Avatar(
 
 //@Preview(showBackground = true)
 //@Composable
-//fun AvatarPreview(){
+//private fun AvatarPreview(){
 //    val images = listOf(
 //        R.drawable.avatar_pedro,
 //        R.drawable.avatar_pri,

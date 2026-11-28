@@ -122,7 +122,7 @@ private fun ShowStatusQuantity(
 
 @Preview
 @Composable
-fun FriendsBookBarPreview(){
+private fun FriendsBookBarPreview(){
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 

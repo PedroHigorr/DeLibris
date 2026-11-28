@@ -26,6 +26,7 @@ import com.example.delibris.core.common.ReadingStatus
 import com.example.delibris.domain.model.BookUserConnectionModel
 import com.example.delibris.sample.MockBookUserConCon
 import com.example.delibris.sample.MockBooks
+import com.example.delibris.sample.MockBookEdition
 
 
 @Composable
@@ -35,7 +36,8 @@ fun BookCard(
     onAvatarClick: () -> Unit
 ){
 
-    val book = MockBooks.books.first{ it.id == userBookConnection.bookId}
+    val book = MockBooks.books.first { it.id == userBookConnection.bookId }
+    val edition = MockBookEdition.firstForBook(book.id)
 
     Column(
         modifier = Modifier.width(123.dp),
@@ -52,7 +54,7 @@ fun BookCard(
             ) {
 
                 AsyncImage(
-                    model = book.coverUrl,
+                    model = edition?.coverUrl,
                     contentDescription = "Book Cover",
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
@@ -96,7 +98,7 @@ fun BookCard(
 
 @Preview(showBackground = true)
 @Composable
-fun BookCardPreview() {
+private fun BookCardPreview() {
     Scaffold(
         modifier = Modifier.fillMaxSize()
     ) { innerPadding ->

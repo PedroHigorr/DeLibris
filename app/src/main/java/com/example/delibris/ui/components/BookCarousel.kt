@@ -82,7 +82,7 @@ fun BookCarousel(
 
 //@Preview
 //@Composable
-//fun BookCarouselPreview(){
+//private fun BookCarouselPreview(){
 //    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 //        BookCarousel(modifier = Modifier.padding(innerPadding)){}
 //    }

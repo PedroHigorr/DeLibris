@@ -30,6 +30,7 @@ import coil3.compose.AsyncImage
 import com.example.delibris.core.common.ReadingStatus
 import com.example.delibris.domain.model.BookUserConnectionModel
 import com.example.delibris.sample.MockBooks
+import com.example.delibris.sample.MockBookEdition
 import com.example.delibris.sample.MockBookUserConCon
 import com.example.delibris.ui.theme.OutlineSoft
 
@@ -42,6 +43,7 @@ fun BookShelfItem(
 ){
 
     val book = MockBooks.books.first { it.id == userBookUserConnectionModel.bookId }
+    val edition = MockBookEdition.firstForBook(book.id)
     val user = MockBookUserConCon.usersBookConnections.filter { it.bookId == book.id }
     Row(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -59,7 +61,7 @@ fun BookShelfItem(
         )
         {
             AsyncImage(
-                model = book.coverUrl,
+                model = edition?.coverUrl,
                 contentDescription = "Book Cover",
                 modifier = Modifier
                     .fillMaxSize()
@@ -123,7 +125,7 @@ fun BookShelfItem(
 
 @Preview
 @Composable
-fun BookShelfItemPreview(){
+private fun BookShelfItemPreview(){
     Scaffold(modifier = Modifier.fillMaxWidth()) { innerPadding ->
         BookShelfItem(
             onCardClick = {},
