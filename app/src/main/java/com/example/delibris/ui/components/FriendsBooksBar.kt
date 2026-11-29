@@ -129,7 +129,7 @@ private fun FriendsBookBarPreview(){
         Box(modifier = Modifier.padding(innerPadding)){
 
             FriendsBookBar(users = MockBookUserConCon.usersBookConnections.filter {
-                it.bookId == 3
+                it.bookEditionId == 3
             })
         }
 

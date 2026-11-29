@@ -72,7 +72,7 @@ fun BookCarousel(
             ) {userCon ->
                 BookCard(
                     userBookConnection = userCon,
-                    onCardClick = { onCardClick(userCon.bookId) },
+                    onCardClick = { onCardClick(userCon.bookEditionId) },
                     onAvatarClick = onAvatarClick  )
             }
 
@@ -80,10 +80,13 @@ fun BookCarousel(
     }
 }
 
-//@Preview
-//@Composable
-//private fun BookCarouselPreview(){
-//    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-//        BookCarousel(modifier = Modifier.padding(innerPadding)){}
-//    }
-//}
+@Preview
+@Composable
+private fun BookCarouselPreview(){
+    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+        BookCarousel(
+            onCardClick = {},
+            onAvatarClick = {},
+            modifier = Modifier.padding(innerPadding))
+    }
+}

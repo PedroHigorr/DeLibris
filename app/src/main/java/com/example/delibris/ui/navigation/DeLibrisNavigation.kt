@@ -64,7 +64,7 @@ fun DeLibrisNavigation() {
                       )
                   }
                   entry<Routes.BookRoute> {
-                      Book(bookId = it.bookId)
+                      Book(editionId = it.editionId)
                   }
                   entry<Routes.FriendsRoute> {
                       Friends()

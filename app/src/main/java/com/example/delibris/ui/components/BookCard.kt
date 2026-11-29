@@ -36,8 +36,8 @@ fun BookCard(
     onAvatarClick: () -> Unit
 ){
 
-    val book = MockBooks.books.first { it.id == userBookConnection.bookId }
-    val edition = MockBookEdition.firstForBook(book.id)
+    val edition = MockBookEdition.editions.first { it.id == userBookConnection.bookEditionId }
+    val book = MockBooks.books.first { it.id == edition.bookId }
 
     Column(
         modifier = Modifier.width(123.dp),
@@ -88,7 +88,7 @@ fun BookCard(
         }
 
         Box(){
-            val users = MockBookUserConCon.usersBookConnections.filter { it.bookId == book.id }
+            val users = MockBookUserConCon.usersBookConnections.filter { it.bookEditionId == book.id }
 
             AvatarStack(users, onAvatarClick = onAvatarClick)
         }
@@ -113,7 +113,7 @@ private fun BookCardPreview() {
                 userBookConnection = BookUserConnectionModel(
                     id = 1,
                     userId = 1,
-                    bookId = 1,
+                    bookEditionId = 1,
                     status = ReadingStatus.READ
                 ),
                 {},{}

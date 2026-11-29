@@ -42,9 +42,10 @@ fun BookShelfItem(
     onAvatarClick: () -> Unit
 ){
 
-    val book = MockBooks.books.first { it.id == userBookUserConnectionModel.bookId }
-    val edition = MockBookEdition.firstForBook(book.id)
-    val user = MockBookUserConCon.usersBookConnections.filter { it.bookId == book.id }
+    val edition = MockBookEdition.editions.first { it.id == userBookUserConnectionModel.bookEditionId }
+    val book = MockBooks.books.first { it.id == edition.bookId }
+    val user = MockBookUserConCon.usersBookConnections.filter { it.bookEditionId == edition.id }
+
     Row(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = modifier
@@ -61,11 +62,11 @@ fun BookShelfItem(
         )
         {
             AsyncImage(
-                model = edition?.coverUrl,
+                model = edition.coverUrl,
                 contentDescription = "Book Cover",
                 modifier = Modifier
                     .fillMaxSize()
-                    .clickable(onClick = { onCardClick(book.id) } ),
+                    .clickable(onClick = { onCardClick(edition.id) } ),
                 contentScale = ContentScale.Crop
             )
         }
@@ -88,7 +89,7 @@ fun BookShelfItem(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .clickable(onClick = { onCardClick(book.id) } ),
+                    .clickable(onClick = { onCardClick(edition.id) } ),
                 ) {
 
                 Text(
@@ -131,7 +132,7 @@ private fun BookShelfItemPreview(){
             onCardClick = {},
             onAvatarClick = {},
             modifier = Modifier.padding(innerPadding),
-            userBookUserConnectionModel = BookUserConnectionModel(id =1, userId = 1, bookId = 1, status = ReadingStatus.READ)
+            userBookUserConnectionModel = BookUserConnectionModel(id =1, userId = 1, bookEditionId = 1, status = ReadingStatus.READ)
         )
     }
 }

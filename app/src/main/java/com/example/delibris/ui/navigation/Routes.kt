@@ -8,7 +8,7 @@ sealed interface Routes : NavKey{
     data object HomeRoute: Routes
 
     @Serializable
-    data class BookRoute(val bookId: Int): Routes
+    data class BookRoute(val editionId: Int): Routes
 
     @Serializable
     data object FriendsRoute: Routes

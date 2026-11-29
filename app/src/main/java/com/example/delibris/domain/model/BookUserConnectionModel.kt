@@ -6,7 +6,7 @@ import java.time.LocalDate
 data class BookUserConnectionModel(
     val id: Int,
     val userId: Int,
-    val bookId: Int,
+    val bookEditionId: Int,
     val status: ReadingStatus,
     val date: LocalDate = LocalDate.now()
 )
